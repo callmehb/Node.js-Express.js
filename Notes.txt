@@ -1,0 +1,126 @@
+NodeJS
+
+Chapter 1: Introduction
+
+- Environment to run JS outside Browser
+- Built on Chrome's V8 engine
+- Big Comminity
+- Full-Stack
+
+Course structure 
+
+Intro 
+Install 
+Node Fundamentals
+Express Fundamentals
+Builing apps
+
+Browser      vs       Node
+DOM                   No DOM
+Window                No Window 
+Interactive Apps      Server Side Apps
+No Filesystem         Filesystem
+Fragmentation         Versions
+ES6 Modules           CommonJS
+
+To check node version
+    node --version 
+
+ How to get node to evaluate our code
+ - REPL - read eval print loop ( for playing around )
+ - CLI executable ( for everything else )
+
+
+How to start REPL
+Go to terminal and enter node with no arguments.
+Cntrl+c twice to exit
+
+To execute 
+node app.js
+you can drag folder into terminal to paste its directory path
+
+Chapter 2: Globals
+
+Globals - No Window
+
+__dirname - path to current directory
+__filename - file name
+require - function to use mondules (CommonJS)
+module - info about current module (file)
+process - info about env where the prorgam is being executed
+
+Chapter 3: module and require
+
+Every file is module by default
+
+You can also import a file as a wrapper function without exporting (Check 3-file.js).
+
+//export
+    module.exports = { variableName, functionName};
+
+//import
+    const { variableName, functionName } = require('./pathName');
+
+Use destructuring to avoid errors
+he names inside {} must match the exported property names
+
+
+Chapter 4: Built-in-Modules
+
+- os
+- path
+- fs
+    - asynchronous (non-blocking)
+    - synchronous (blocking)
+- http
+
+These are built-in modules so no need to install them.
+External ones need installation.
+
+You can look for more modules:
+https://nodejs.org/docs/latest/api/
+
+Chapter 5: Node Packet Manager (npm)
+
+One of the biggest code store.
+Allows us to re-use code on other projects.
+Allows us to use code written by other developers.
+Allows us to share our own solutions with other developers.
+
+react app package hosted on npm
+
+NPM documentation link:
+https://www.npmjs.com
+
+npm calls a reusuable code a package
+Package is a folder that contains javascript code
+Packages, modules, dependecies for now called interchangeable
+
+No quality control on npm registry
+
+npm - global command, comes with node
+npm --version
+
+local dependency - use it only in this particular projects
+npm i <packageName> // i is short for install
+
+global dependency - use it in any projects
+npm install -g <packageName>
+sudo install -g <packageName> (mac)
+
+package.json - manifest file (stores important info about project/package)
+
+manual approach
+create package.json in the root, create properties etc
+
+automatic approach
+npm init (step by step, press enter to skip)
+npm init -y (everything default)
+
+npm install to install all dependecies in a cloned project from package.json
+
+Dev dependencies - these do not carry over to production
+npm install --save-dev nodemon
+npm i nodemon -D
+
+nodemon isn't really needed for dev
