@@ -123,4 +123,29 @@ Dev dependencies - these do not carry over to production
 npm install --save-dev nodemon
 npm i nodemon -D
 
-nodemon isn't really needed for dev
+A good reason to use it as a dev dependecy instead is that nodemon isn't really needed for production
+
+To uninstall package
+npm uninstall
+
+Nuclear approach
+Delete package-lock.json and node_modules
+then npm install to install all the dependencies in package.json folder
+
+npx has removed the need to install globally
+
+Versioning
+ major change (breaking) . minor change (non-breaking/backwards-compatible) - patch fix
+
+Chapter 6: Event Loop
+The event loop is what allows Node.js to perform non-blocking I/O operations - despite the fact that JavaScript is single-threaded - by offloading operations to the system kernel whenever possible.
+
+For course slides on event loop & more:
+course-api.com
+
+For loop in javascript is blocking.
+
+Event loop is a non-blocking way of for loop, that offloads the task to the browser.
+Broswer offers some apis to offload such tasks.
+Event loop registers the callback and only when it is complete then it executes.
+It won't execute at the spot, it will wait for all immediate tasks to be completed.
