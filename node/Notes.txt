@@ -149,3 +149,34 @@ Event loop is a non-blocking way of for loop, that offloads the task to the brow
 Broswer offers some apis to offload such tasks.
 Event loop registers the callback and only when it is complete then it executes.
 It won't execute at the spot, it will wait for all immediate tasks to be completed.
+
+Chapter 7: Events
+
+Event-driven programming
+Used heavily in Node.js
+
+We listen for specifc events and callback functions fires in response to those events.
+
+on - listen for an event
+emit - emit an event
+
+We can have multiple listener functions for the same event, and they run sequentially, in order.
+
+You can check for http events on Node.js docs
+These events -> Extends: <EventEmitter>
+
+8. Streams 
+
+- Writable - used to write data sequentially
+- Readable  - used to read data sequentially
+- Duplex -  used to both read and write sequentially
+- Transform - used to modify data when reading or writing
+
+stream extends <EventsEmitter> class
+
+default 64kb
+last buffer - remainder
+highWaterMark - control buffer size
+const stream = createReadStream('./folder/subfolder/big.txt', { highWaterMark: 90000 })
+const stream = createReadStream('../folder/subfolder/big.txt', {encoding: 'utf8'})
+

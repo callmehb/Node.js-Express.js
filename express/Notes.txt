@@ -1,0 +1,53 @@
+Express course notes
+
+1. Servers
+
+Host -> request -> Server
+Server -> response -> Host
+Data is exchanged
+
+Done using http protocol, hence this is known as http messages.
+Cloud are a bumch of servers conncected together.
+
+HTTP messages structure
+HTTP Requests and response
+Both have staring line
+Optional Header (meta info)
+Optional body
+
+Request (user or web app) and Response (server)
+
+Request 
+start line:
+- a method
+- url
+- http version
+
+HTTP Methods
+- GET : Read Data
+- POST : Insert Data
+- PUT : Update Data
+- DELETE: Delete Data
+
+GET     www.store.com/api/orders            get all orders
+POST    www.store.com/api/orders            place an order (send data)
+GET     www.store.com/api/orders/:id        get single order(path params)
+PUT     www.store.com/api/orders/:id        update specific order (params + send data)
+DELETE  www.store.com/api/orders/:id        delete order (path params)
+
+GET is the default request
+URL is the web address, example espn/basketball.
+Header is optional and contain's meta information about the request.
+Header has key value pairs. Mostly taken care of and no manual action needed.
+
+Request body is empty if no resources required and body is also called payload.
+
+Response 
+Starting line:
+- http version
+- status code
+
+Header 
+Content-type:
+- mostly application/json
+- text/html
