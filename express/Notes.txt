@@ -1,6 +1,6 @@
 Express course notes
 
-1. Servers
+1. HTTP Servers
 
 Host -> request -> Server
 Server -> response -> Host
@@ -51,3 +51,27 @@ Header
 Content-type:
 - mostly application/json
 - text/html
+
+Express is built on node and http module.
+
+Ports ( communication end-point)
+For http traffic we have specific port, port 80.
+File transfer protocol, port 20.
+Secure Shell, port 22.
+
+any service that uses https has ip address:port
+
+response.end()
+This method signals to the server that all of the response headers and body have been sent; that server should consider this message complete. The method, response.end(), MUST be called on each response.
+
+2 problems:
+- no header in response
+- /about will give same response
+
+writeHead(status code, {'content-type':''});
+
+Status code docs:
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+
+Content/Media/Mime types:
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types/Common_types
