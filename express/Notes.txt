@@ -75,3 +75,25 @@ https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
 
 Content/Media/Mime types:
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types/Common_types
+
+2. Express Basics
+
+Useful express methods:
+
+app.get
+app.post
+app.put
+app.delete
+app.all
+app.use 
+app.listen
+
+Represents what user wants to do.
+
+res.send() - response method used to send data to client
+res.status()
+Express also does a decent job of automatically adding status codes. I did not find that to be true as it defaulted to 304. Apparently it does work and 304 is because of cached output.
+
+res.sendFile() - requires absolute path
+
+express.static() // files that server doesn't have to change
