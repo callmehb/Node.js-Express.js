@@ -97,3 +97,59 @@ Express also does a decent job of automatically adding status codes. I did not f
 res.sendFile() - requires absolute path
 
 express.static() // files that server doesn't have to change
+index.html serves as default root automatically.
+
+3. API VS Server side rendering (SSR)
+
+You will either use express to:
+
+- setup API.
+- templates with server side rendering.
+
+API:
+In the context of express/http API means setting up a http interface to interact with data.
+Data is sent through Javascript object notation (JSON).
+We are going to use res.json() to send data, will do all the heavy lifting such as setting the proper content type and stringifying the data.
+
+SSR:
+We will set up templates and send entire html and cssin javascript.
+res.render() to send template.
+
+Response object docs:
+https://expressjs.com/en/5x/api/response/
+
+res.json([body])
+Sends a JSON response. This method sends a response (with the correct content-type) that is the parameter converted to a JSON string using JSON.stringify()
+
+example:
+http://hn.algolia.com/api/v1/search?query=bar&tags=comment
+ everything after ? is not part of the url, it is a way for us to send data to server and then sevrer decides what to do with it
+
+ Always use return in if condition blocks or it will try to send another response which results in an error.
+
+4. Middleware
+
+req => middleware => res
+
+When you have a middleware that has your logic, unless it sends the response itself, you have to pass it to the next middleware.
+
+use vs route 
+
+Middleware options
+- your own
+- express
+- third party -> example morgan npm https://www.npmjs.com/package/morgan
+
+5. Parser
+
+express.urlencoded({extended:false})
+Built in middleware function in express. It parses incoming requests with url encoded payloads and is based on body parser.
+
+When a browser sends a form, it sends text in a special format.
+Express does not understand that format by default.
+app.use(express.urlencoded({ extended: false })) gives Express a helper that reads the form and turns it into req.body.
+without it, req.body is empty or undefined
+
+app.use(express.json());
+
+6. Postman

@@ -1,26 +1,38 @@
 const express = require('express');
-const path = require('path');
+const app = express();
+let { people } = require('./data');
 
-const app = express(); // to get our server instance
-const PORT= 8000;
+// static assets
+app.use(express.static('./methods-public'));
 
-//setup static and middleware
-app.use(express.static('./public')); // could be navbar-app but public is convention
+//parse form data
+app.use(express.urlencoded({extended:false}));
 
-// app.get('/', (req,res)=> {
-//     console.log('user hit the resource');
-//     res.status(200).sendFile(path.resolve(__dirname,'./navbar-app/index.html')); // absolute path. 
-// Can also be added in static assets. index.html serves as root automatically.
-// })
+//parse json
+app.use(express.json());
 
-app.get('/about.html', (req,res)=> {
-    res.send('About page');
-})// no need to for content-type
+app.get('/api/people', (req,res)=>{
+    res.status(200.).json({success:true, data:people});
+})
 
-app.use((req,res)=> {
-    res.status(404).send('<h1>resource not found</h1>');
-}) // covers all http verbs, handles all resources 
+app.post('/api/people',(req,res)=>{
+    const {name} = req.body;
+    if(!name){
+        return res.status(400).json({succuess:false, msg:'please provide name value'});
+    }
+    res.status(201).json({success:true, person: name});
+})
 
-app.listen(PORT, ()=> {
-    console.log(`server is listening on port ${PORT}`)
+app.post('/login', (req,res)=>{
+    console.log(req.body);
+    const { name } = req.body;
+    if(name){
+        return res.status(200).send (`Welcome ${name}`);
+    }
+
+    res.status(401).send('Please Provide Credentials');
+})
+
+app.listen(8000, ()=>{
+    console.log('server is listening on port 8000');
 })
